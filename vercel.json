@@ -1,0 +1,8 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/run.py": {
+      "includeFiles": "{triage.py,client-inbox.json}"
+    }
+  }
+}

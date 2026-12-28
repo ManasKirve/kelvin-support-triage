@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support review queue | Kelvin</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap brand"><span class="mark" aria-hidden="true">K</span> Kelvin <span>Customer Operations</span></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <div><h1>Support review queue</h1><p>Triage a sample inbox into priorities, teams, and next actions.</p></div>
+      <button id="run">Run sample triage <span aria-hidden="true">↗</span></button>
+    </section>
+    <section class="stats" aria-label="Inbox counts">
+      <div><span>Messages</span><strong id="total">–</strong></div>
+      <div><span>Urgent</span><strong id="urgent">–</strong></div>
+      <div><span>High priority</span><strong id="high">–</strong></div>
+      <div><span>Follow-ups</span><strong id="followups">–</strong></div>
+    </section>
+    <section class="panel" aria-labelledby="queue-title">
+      <div class="toolbar">
+        <div><h2 id="queue-title">Review queue</h2><p id="status" aria-live="polite">Loading sample inbox…</p></div>
+        <label>Priority <select id="priority"><option value="">All priorities</option><option>urgent</option><option>high</option><option>normal</option><option>low</option></select></label>
+      </div>
+      <div class="scroll">
+        <table><thead><tr><th>Message</th><th>Priority</th><th>Team</th><th>Service ticket</th><th>Next action</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+    <footer>Synthetic inbox · Ticket details come from a point-in-time export · Staff review every reply</footer>
+  </main>
+</body>
+</html>
