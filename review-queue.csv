@@ -2,24 +2,24 @@ message_id,priority,queue,ticket_references,previous_message,export_status,expor
 m01,high,Dispatch,SR-40112,,scheduled,2026-12-11,10:00-13:00,2026-12-11T07:00:00+05:30,Check with dispatch and consolidate any follow-ups before responding.
 m02,normal,Refunds,,,,,,2026-12-11T07:00:00+05:30,Look up the return and refund in the order system.
 m03,high,Customer care,SR-39877,,closed,2026-12-04,10:00-13:00,2026-12-11T07:00:00+05:30,Assign to a supervisor to investigate and contact the customer.
-m04,normal,Service desk,SR-40130,,unassigned,,,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
-m05,normal,Service desk,SR-40087,,scheduled,2026-12-12,14:00-17:00,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
+m04,normal,Service desk,SR-40130,,unassigned,,,2026-12-11T07:00:00+05:30,Ask dispatch to assign a technician and confirm a visit window.
+m05,normal,Service desk,SR-40087,,scheduled,2026-12-12,14:00-17:00,2026-12-11T07:00:00+05:30,Confirm the booked date and time window in dispatch before replying.
 m06,normal,Accounts payable,,,,,,2026-12-11T07:00:00+05:30,Forward for invoice review.
 m07,high,Dispatch,SR-40112,m01,scheduled,2026-12-11,10:00-13:00,2026-12-11T07:00:00+05:30,Check with dispatch and consolidate any follow-ups before responding.
 m08,high,Privacy,SR-40141,,awaiting_documents,,,2026-12-11T07:00:00+05:30,Use the restricted document-handling process.
-m09,normal,Service desk,SR-40155,,scheduled,2026-12-15,10:00-13:00,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
-m10,normal,Service desk,SR-40102,,awaiting_part,,,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
+m09,normal,Service desk,SR-40155,,scheduled,2026-12-15,10:00-13:00,2026-12-11T07:00:00+05:30,Confirm the booked date and time window in dispatch before replying.
+m10,normal,Service desk,SR-40102,,awaiting_part,,,2026-12-11T07:00:00+05:30,Ask the parts team for an ETA before promising a visit.
 m11,urgent,Product safety,,,,,,2026-12-11T07:00:00+05:30,Escalate now using the product safety procedure.
-m12,normal,Service desk,SR-40099,,scheduled,2026-12-12,10:00-13:00,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
+m12,normal,Service desk,SR-40099,,scheduled,2026-12-12,10:00-13:00,2026-12-11T07:00:00+05:30,Confirm the booked date and time window in dispatch before replying.
 m13,normal,Service changes,SR-40126,,scheduled,2026-12-12,14:00-17:00,2026-12-11T07:00:00+05:30,Ask service operations to confirm and process the cancellation.
 m14,normal,Service desk,,,,,,2026-12-11T07:00:00+05:30,Ask for the complete service reference or look it up in the support system.
 m15,high,Dispatch,SR-40112,m07,scheduled,2026-12-11,10:00-13:00,2026-12-11T07:00:00+05:30,Check with dispatch and consolidate any follow-ups before responding.
 m16,low,Vendor outreach,,,,,,2026-12-11T07:00:00+05:30,Move to the vendor outreach queue.
-m17,normal,Service desk,SR-40144,,scheduled,2026-12-12,14:00-17:00,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
+m17,normal,Service desk,SR-40144,,scheduled,2026-12-12,14:00-17:00,2026-12-11T07:00:00+05:30,Confirm the booked date and time window in dispatch before replying.
 m18,normal,Refunds,,,,,,2026-12-11T07:00:00+05:30,Look up the return and refund in the order system.
-m19,normal,Service desk,SR-40118,,scheduled,2026-12-13,10:00-13:00,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
+m19,normal,Service desk,SR-40118,,scheduled,2026-12-13,10:00-13:00,2026-12-11T07:00:00+05:30,Confirm the booked date and time window in dispatch before replying.
 m20,high,Customer care,SR-40093,,closed,2026-12-10,10:00-13:00,2026-12-11T07:00:00+05:30,Assign to a supervisor to investigate and contact the customer.
 m21,normal,Service desk,SR-40160,,,,,2026-12-11T07:00:00+05:30,Look up the exact reference in the live ticket system.
-m22,normal,Service desk,SR-40099,m12,scheduled,2026-12-12,10:00-13:00,2026-12-11T07:00:00+05:30,Review the earlier email and confirm the status in the live system before replying once.
+m22,normal,Service desk,SR-40099,m12,scheduled,2026-12-12,10:00-13:00,2026-12-11T07:00:00+05:30,Review m12 and send one reply. Confirm the booked date and time window in dispatch before replying.
 m23,normal,Installation,,,,,,2026-12-11T07:00:00+05:30,Check booking options and respond with the next step.
-m24,normal,Service desk,SR-40133,,scheduled,2026-12-14,14:00-17:00,2026-12-11T07:00:00+05:30,Confirm the latest status in the live system before replying.
+m24,normal,Service desk,SR-40133,,scheduled,2026-12-14,14:00-17:00,2026-12-11T07:00:00+05:30,Confirm the booked date and time window in dispatch before replying.

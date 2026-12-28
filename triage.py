@@ -6,6 +6,13 @@ from pathlib import Path
 
 
 TICKET = re.compile(r"\bSR[ -]?(\d{5})\b", re.IGNORECASE)
+STATUS_ACTIONS = {
+    "scheduled": "Confirm the booked date and time window in dispatch before replying.",
+    "awaiting_part": "Ask the parts team for an ETA before promising a visit.",
+    "unassigned": "Ask dispatch to assign a technician and confirm a visit window.",
+    "awaiting_documents": "Check which documents are still needed and share the approved upload process.",
+    "closed": "Check the closure notes and reopen the ticket if the issue persists.",
+}
 ROUTES = (
     ("urgent", "Product safety", r"burning|smoke|electric shock",
      "Escalate now using the product safety procedure."),
@@ -54,10 +61,12 @@ def triage(data):
             elif re.search(r"where is my technician|still nobody|third mail", content, re.IGNORECASE):
                 priority, route = "high", "Dispatch"
                 action = "Check with dispatch and consolidate any follow-ups before responding."
-            elif prior:
-                action = "Review the earlier email and confirm the status in the live system before replying once."
             else:
-                action = "Confirm the latest status in the live system before replying."
+                action = STATUS_ACTIONS.get(
+                    ticket["status"], "Confirm the latest status in the live system before replying."
+                )
+                if prior:
+                    action = f"Review {prior} and send one reply. {action}"
 
         yield {
             "message_id": message["id"],

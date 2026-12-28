@@ -23,13 +23,17 @@
     <section class="panel" aria-labelledby="queue-title">
       <div class="toolbar">
         <div><h2 id="queue-title">Review queue</h2><p id="status">Click Run sample triage to process the 24 sample emails.</p><p id="run-status" role="status"></p></div>
-        <label>Priority <select id="priority" disabled><option value="">All priorities</option><option>urgent</option><option>high</option><option>normal</option><option>low</option></select></label>
+        <div class="filters">
+          <label>Search <input id="search" type="search" placeholder="Message, ticket, or team" disabled></label>
+          <label>Priority <select id="priority" disabled><option value="">All priorities</option><option>urgent</option><option>high</option><option>normal</option><option>low</option></select></label>
+          <label><input id="pending" type="checkbox" disabled> Only unreviewed</label>
+        </div>
       </div>
       <div class="scroll">
-        <table><thead><tr><th>Message</th><th>Priority</th><th>Team</th><th>Service ticket</th><th>Next action</th></tr></thead><tbody id="rows"></tbody></table>
+        <table><thead><tr><th>Message</th><th>Priority</th><th>Team</th><th>Service ticket</th><th>Next action</th><th>Reviewed</th></tr></thead><tbody id="rows"></tbody></table>
       </div>
     </section>
-    <footer>Synthetic inbox · Ticket details come from a point-in-time export · Staff review every reply</footer>
+    <footer>Synthetic inbox · Ticket details come from a point-in-time export · Review marks are saved in this browser</footer>
   </main>
 </body>
 </html>

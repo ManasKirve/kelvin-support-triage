@@ -1,6 +1,6 @@
 # Kelvin support inbox triage
 
-[Live dashboard](https://kelvin-support-review.vercel.app) runs the same Python triage on the sample inbox and lets you filter the queue by priority.
+[Live dashboard](https://kelvin-support-review.vercel.app) runs the same Python triage on the sample inbox. Search by message, ticket, or team, filter by priority, and mark items reviewed. Review marks are saved in your browser.
 
 Run with Python 3. The tool uses the standard library.
 

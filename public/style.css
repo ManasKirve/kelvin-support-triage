@@ -25,6 +25,9 @@ button span { margin-left: 8px; }
 h2 { font-size: 20px; }
 .toolbar p { font-size: 13px; }
 select { padding: 6px 9px; border: 1px solid #b9cbc0; background: white; color: inherit; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+input[type="search"] { max-width: 100%; padding: 6px 9px; border: 1px solid #b9cbc0; border-radius: 8px; font: inherit; }
+input[type="checkbox"] { accent-color: #15564a; vertical-align: middle; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 650px; text-align: left; }
 th, td { padding: 11px 14px; vertical-align: top; border-top: 1px solid #e3ebe4; }
