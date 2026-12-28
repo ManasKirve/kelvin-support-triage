@@ -12,7 +12,10 @@
   <main class="wrap">
     <section class="intro">
       <div><h1>Support review queue</h1><p>Triage a sample inbox into priorities, teams, and next actions.</p></div>
-      <button id="run">Run sample triage <span aria-hidden="true">↗</span></button>
+      <div class="filters">
+        <button type="button" class="secondary" id="try-email">Try an email</button>
+        <button id="run">Run sample triage <span aria-hidden="true">↗</span></button>
+      </div>
     </section>
     <section class="stats" aria-label="Inbox counts">
       <div><span>Messages</span><strong id="total">–</strong></div>
@@ -35,5 +38,16 @@
     </section>
     <footer>Synthetic inbox · Ticket details come from a point-in-time export · Review marks are saved in this browser</footer>
   </main>
+  <dialog id="email-dialog" aria-labelledby="email-title">
+    <form method="dialog"><button class="secondary close" aria-label="Close">×</button></form>
+    <h2 id="email-title">Try an email</h2>
+    <p>Use an invented email. You can reference a ticket from the sample queue.</p>
+    <form id="email-form">
+      <label>Subject <input name="subject" maxlength="160" value="Service status"></label>
+      <label>Message <textarea name="body" rows="5" maxlength="2000" required>Any update on my service request SR-40102?</textarea></label>
+      <button>Classify email</button>
+    </form>
+    <div id="email-result" role="status"></div>
+  </dialog>
 </body>
 </html>

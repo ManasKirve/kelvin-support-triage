@@ -2,6 +2,8 @@
 
 [Live dashboard](https://kelvin-support-review.vercel.app) runs the same Python triage on the sample inbox. Search by message, ticket, or team, filter by priority, and mark items reviewed. Review marks are saved in your browser.
 
+Use **Try an email** to classify an invented message against the sample ticket export. Example messages do not enter the review queue.
+
 Run with Python 3. The tool uses the standard library.
 
 ```sh

@@ -85,3 +85,36 @@ find("run").addEventListener("click", run);
 find("priority").addEventListener("change", render);
 find("search").addEventListener("input", render);
 find("pending").addEventListener("change", render);
+find("try-email").addEventListener("click", () => find("email-dialog").showModal());
+
+find("email-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const result = find("email-result");
+  button.disabled = true;
+  result.textContent = "Classifying…";
+  try {
+    const response = await fetch("/api/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Classification failed.");
+    const heading = document.createElement("strong");
+    heading.textContent = `${data.queue} · ${data.priority} priority`;
+    const action = document.createElement("p");
+    action.textContent = data.next_action;
+    result.replaceChildren(heading, action);
+    if (data.export_status) {
+      const snapshot = document.createElement("small");
+      snapshot.textContent = `${data.ticket_references} · Export status: ${data.export_status.replaceAll("_", " ")}`;
+      result.append(snapshot);
+    }
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
