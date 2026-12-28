@@ -1,6 +1,7 @@
 const find = (id) => document.getElementById(id);
 const priorities = ["urgent", "high", "normal", "low"];
 let messages = [];
+let completedRuns = 0;
 
 function render() {
   const priority = find("priority").value;
@@ -38,7 +39,7 @@ function render() {
 
 async function run() {
   find("run").disabled = true;
-  find("status").textContent = "Running triage…";
+  find("run-status").textContent = "Running triage…";
   try {
     const response = await fetch("/api/run", { cache: "no-store" });
     if (!response.ok) throw new Error("Triage failed");
@@ -49,8 +50,11 @@ async function run() {
     find("high").textContent = messages.filter((message) => message.priority === "high").length;
     find("followups").textContent = messages.filter((message) => message.previous_message).length;
     render();
+    find("priority").disabled = false;
+    completedRuns += 1;
+    find("run-status").textContent = `Run ${completedRuns} complete. Processed ${messages.length} messages.`;
   } catch {
-    find("status").textContent = "Couldn’t run triage. Try running the sample again.";
+    find("run-status").textContent = "Couldn’t run triage. Try running the sample again.";
   } finally {
     find("run").disabled = false;
   }
@@ -58,4 +62,3 @@ async function run() {
 
 find("run").addEventListener("click", run);
 find("priority").addEventListener("change", render);
-run();
